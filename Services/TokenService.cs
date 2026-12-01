@@ -53,7 +53,7 @@ namespace API_aggregation.Services
                 securityKey,
                 SecurityAlgorithms.HmacSha256);
 
-            var now = DateTimeOffset.UtcNow;
+            var now = DateTimeOffset.Now;
             var expiresAt = now.AddMinutes(expirationMinutes);
 
             var claims = new[]
@@ -64,13 +64,7 @@ namespace API_aggregation.Services
                     Guid.NewGuid().ToString())
             };
 
-            var token = new JwtSecurityToken(
-                issuer: issuer,
-                audience: audience,
-                claims: claims,
-                notBefore: now.UtcDateTime,
-                expires: expiresAt.UtcDateTime,
-                signingCredentials: credentials);
+            var token = new JwtSecurityToken(issuer: issuer, audience: audience, claims: claims, notBefore: now.DateTime, expires: expiresAt.DateTime, signingCredentials: credentials);
 
             var tokenString =
                 new JwtSecurityTokenHandler().WriteToken(token);

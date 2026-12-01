@@ -8,17 +8,38 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Caching\" />
-    <Folder Include="Configuration\" />
-    <Folder Include="Middleware\" />
-    <Folder Include="BackgroundServices\" />
-    <Folder Include="Models\" />
-    <Folder Include="Statistics\" />
+    <Compile Remove="BackgroundServices\**" />
+    <Compile Remove="Caching\**" />
+    <Compile Remove="Configuration\**" />
+    <Compile Remove="Middleware\**" />
+    <Compile Remove="Models\**" />
+    <Compile Remove="Statistics\**" />
+    <Content Remove="BackgroundServices\**" />
+    <Content Remove="Caching\**" />
+    <Content Remove="Configuration\**" />
+    <Content Remove="Middleware\**" />
+    <Content Remove="Models\**" />
+    <Content Remove="Statistics\**" />
+    <EmbeddedResource Remove="BackgroundServices\**" />
+    <EmbeddedResource Remove="Caching\**" />
+    <EmbeddedResource Remove="Configuration\**" />
+    <EmbeddedResource Remove="Middleware\**" />
+    <EmbeddedResource Remove="Models\**" />
+    <EmbeddedResource Remove="Statistics\**" />
+    <None Remove="BackgroundServices\**" />
+    <None Remove="Caching\**" />
+    <None Remove="Configuration\**" />
+    <None Remove="Middleware\**" />
+    <None Remove="Models\**" />
+    <None Remove="Statistics\**" />
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.15" />
     <PackageReference Include="Microsoft.Extensions.Http.Resilience" Version="11.0.1" />
     <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.23.0" />
+    <PackageReference Include="Microsoft.OpenApi" Version="2.4.1" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.1.5" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.23.0" />
   </ItemGroup>
 

@@ -44,7 +44,7 @@ namespace API_aggregation.Providers
 
         public string GetCacheKey(TravelRequest request)
         {
-            return FormattableString.Invariant($"Country:{request.CountryCode}");
+            return $"Country:{request.CountryCode?.ToUpperInvariant()}";
         }
     }
 }

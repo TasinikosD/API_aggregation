@@ -80,7 +80,7 @@ namespace API_aggregation.Services
 
             lock (entry.SyncRoot)
             {
-                return entry.PerformanceHistory.Where(x => x.Timestamp >= from && x.Timestamp <= to).ToArray();
+                return entry.PerformanceHistory.Where(x => x.Timestamp >= from && x.Timestamp < to).ToArray();
             }
         }
 

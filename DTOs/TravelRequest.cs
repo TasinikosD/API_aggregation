@@ -22,10 +22,13 @@ namespace API_aggregation.DTOs
         [RegularExpression(@"^[a-zA-Z]{3}$")]
         public string? BaseCurrency { get; set; }
 
+        [RegularExpression("(?i)^(Weather|Country|Currency)$")]
         public string? Category { get; set; }
 
+        [RegularExpression("(?i)^(Category|ProviderName)$")]
         public string? SortBy { get; set; }
 
+        [RegularExpression("(?i)^(Asc|Desc)$")]
         public string? SortDirection { get; set; }
     }
 }
