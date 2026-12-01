@@ -1,8 +1,28 @@
 {
   "version": 2,
-  "dgSpecHash": "Z1nBCzXX6Xs=",
+  "dgSpecHash": "vWhY1xAPQwo=",
   "success": true,
-  "projectFilePath": "C:\\Users\\User\\Documents\\GitHub\\API_aggregation\\API_aggregation.csproj",
-  "expectedPackageFiles": [],
+  "projectFilePath": "C:\\GitHub\\API_aggregation\\API_aggregation.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\ΤΑΣΗΝΙΚΟΣ\\.nuget\\packages\\microsoft.bcl.cryptography\\10.0.2\\microsoft.bcl.cryptography.10.0.2.nupkg.sha512",
+    "C:\\Users\\ΤΑΣΗΝΙΚΟΣ\\.nuget\\packages\\microsoft.extensions.ambientmetadata.application\\11.0.1\\microsoft.extensions.ambientmetadata.application.11.0.1.nupkg.sha512",
+    "C:\\Users\\ΤΑΣΗΝΙΚΟΣ\\.nuget\\packages\\microsoft.extensions.compliance.abstractions\\11.0.1\\microsoft.extensions.compliance.abstractions.11.0.1.nupkg.sha512",
+    "C:\\Users\\ΤΑΣΗΝΙΚΟΣ\\.nuget\\packages\\microsoft.extensions.compliance.redaction\\11.0.1\\microsoft.extensions.compliance.redaction.11.0.1.nupkg.sha512",
+    "C:\\Users\\ΤΑΣΗΝΙΚΟΣ\\.nuget\\packages\\microsoft.extensions.dependencyinjection.autoactivation\\11.0.1\\microsoft.extensions.dependencyinjection.autoactivation.11.0.1.nupkg.sha512",
+    "C:\\Users\\ΤΑΣΗΝΙΚΟΣ\\.nuget\\packages\\microsoft.extensions.diagnostics.exceptionsummarization\\11.0.1\\microsoft.extensions.diagnostics.exceptionsummarization.11.0.1.nupkg.sha512",
+    "C:\\Users\\ΤΑΣΗΝΙΚΟΣ\\.nuget\\packages\\microsoft.extensions.http.diagnostics\\11.0.1\\microsoft.extensions.http.diagnostics.11.0.1.nupkg.sha512",
+    "C:\\Users\\ΤΑΣΗΝΙΚΟΣ\\.nuget\\packages\\microsoft.extensions.http.resilience\\11.0.1\\microsoft.extensions.http.resilience.11.0.1.nupkg.sha512",
+    "C:\\Users\\ΤΑΣΗΝΙΚΟΣ\\.nuget\\packages\\microsoft.extensions.resilience\\11.0.1\\microsoft.extensions.resilience.11.0.1.nupkg.sha512",
+    "C:\\Users\\ΤΑΣΗΝΙΚΟΣ\\.nuget\\packages\\microsoft.extensions.telemetry\\11.0.1\\microsoft.extensions.telemetry.11.0.1.nupkg.sha512",
+    "C:\\Users\\ΤΑΣΗΝΙΚΟΣ\\.nuget\\packages\\microsoft.extensions.telemetry.abstractions\\11.0.1\\microsoft.extensions.telemetry.abstractions.11.0.1.nupkg.sha512",
+    "C:\\Users\\ΤΑΣΗΝΙΚΟΣ\\.nuget\\packages\\microsoft.identitymodel.abstractions\\8.23.0\\microsoft.identitymodel.abstractions.8.23.0.nupkg.sha512",
+    "C:\\Users\\ΤΑΣΗΝΙΚΟΣ\\.nuget\\packages\\microsoft.identitymodel.jsonwebtokens\\8.23.0\\microsoft.identitymodel.jsonwebtokens.8.23.0.nupkg.sha512",
+    "C:\\Users\\ΤΑΣΗΝΙΚΟΣ\\.nuget\\packages\\microsoft.identitymodel.logging\\8.23.0\\microsoft.identitymodel.logging.8.23.0.nupkg.sha512",
+    "C:\\Users\\ΤΑΣΗΝΙΚΟΣ\\.nuget\\packages\\microsoft.identitymodel.tokens\\8.23.0\\microsoft.identitymodel.tokens.8.23.0.nupkg.sha512",
+    "C:\\Users\\ΤΑΣΗΝΙΚΟΣ\\.nuget\\packages\\polly.core\\8.4.2\\polly.core.8.4.2.nupkg.sha512",
+    "C:\\Users\\ΤΑΣΗΝΙΚΟΣ\\.nuget\\packages\\polly.extensions\\8.4.2\\polly.extensions.8.4.2.nupkg.sha512",
+    "C:\\Users\\ΤΑΣΗΝΙΚΟΣ\\.nuget\\packages\\polly.ratelimiting\\8.4.2\\polly.ratelimiting.8.4.2.nupkg.sha512",
+    "C:\\Users\\ΤΑΣΗΝΙΚΟΣ\\.nuget\\packages\\system.identitymodel.tokens.jwt\\8.23.0\\system.identitymodel.tokens.jwt.8.23.0.nupkg.sha512"
+  ],
   "logs": []
 }

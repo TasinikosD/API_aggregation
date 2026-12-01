@@ -15,42 +15,36 @@ namespace API_aggregation.Providers
         }
 
         public string Name => "Open-Meteo";
+        public string Category => "Weather";
+        public TimeSpan CacheDuration => TimeSpan.FromMinutes(5);
+        public TimeSpan FallbackDuration => TimeSpan.FromMinutes(30);
 
         public async Task<ProviderResult> GetDataAsync(TravelRequest request, CancellationToken cancellationToken)
         {
-            try
+
+            var url = FormattableString.Invariant($"https://api.open-meteo.com/v1/forecast?latitude={request.Latitude}&longitude={request.Longitude}&current_weather=true");
+            using HttpResponseMessage response = await _httpClient.GetAsync(url, cancellationToken);
+            response.EnsureSuccessStatusCode();
+            string responseBody = await response.Content.ReadAsStringAsync(cancellationToken);
+
+            var jsonElement = JsonSerializer.Deserialize<JsonElement>(responseBody);
+
+            var providerResult = new ProviderResult
             {
-                var url = FormattableString.Invariant($"https://api.open-meteo.com/v1/forecast?latitude={request.Latitude}&longitude={request.Longitude}&current_weather=true");
-                using HttpResponseMessage response = await _httpClient.GetAsync(url, cancellationToken);
-                response.EnsureSuccessStatusCode();
-                string responseBody = await response.Content.ReadAsStringAsync(cancellationToken);
+                ProviderName = Name,
+                Category = Category,
+                IsSuccess = true,
+                Data = jsonElement,
+                ErrorMessage = null
+            };
 
-                var jsonElement = JsonSerializer.Deserialize<JsonElement>(responseBody);
+            return providerResult;
 
-                var providerResult = new ProviderResult
-                {
-                    ProviderName = Name,
-                    Category = "Weather",
-                    IsSuccess = true,
-                    Data = jsonElement,
-                    ErrorMessage = null
-                };
+        }
 
-                return providerResult;
-            }
-            catch (HttpRequestException)
-            {
-                var providerResult = new ProviderResult
-                {
-                    ProviderName = Name,
-                    Category = "Weather",
-                    IsSuccess = false,
-                    Data = null,
-                    ErrorMessage = "Unable to retrieve weather data."
-                };
-
-                return providerResult;
-            }
+        public string GetCacheKey(TravelRequest request)
+        {
+            return FormattableString.Invariant($"Weather:{request.Latitude}:{request.Longitude}");
         }
     }
 }

@@ -16,43 +16,35 @@ namespace API_aggregation.Providers
         }
 
         public string Name => "REST Countries";
+        public string Category => "Country";
+        public TimeSpan CacheDuration => TimeSpan.FromHours(24);
+        public TimeSpan FallbackDuration => TimeSpan.FromDays(7);
 
         public async Task<ProviderResult> GetDataAsync(TravelRequest request, CancellationToken cancellationToken)
         {
-            try
+
+            var url = FormattableString.Invariant($"https://api.restcountries.com/countries/v5/codes.alpha_2/{request.CountryCode}");
+            using HttpResponseMessage response = await _httpClient.GetAsync(url, cancellationToken);
+            response.EnsureSuccessStatusCode();
+            string responseBody = await response.Content.ReadAsStringAsync(cancellationToken);
+            var jsonElement = JsonSerializer.Deserialize<JsonElement>(responseBody);
+
+            var providerResult = new ProviderResult
             {
-                var url = FormattableString.Invariant($"https://api.restcountries.com/countries/v5/codes.alpha_2/{request.CountryCode}");
-                using HttpResponseMessage response = await _httpClient.GetAsync(url, cancellationToken);
-                response.EnsureSuccessStatusCode();
-                string responseBody = await response.Content.ReadAsStringAsync(cancellationToken);
+                ProviderName = Name,
+                Category = Category,
+                IsSuccess = true,
+                Data = jsonElement,
+                ErrorMessage = null
+            };
 
-                var jsonElement = JsonSerializer.Deserialize<JsonElement>(responseBody);
-
-                var providerResult = new ProviderResult
-                {
-                    ProviderName = Name,
-                    Category = "Country",
-                    IsSuccess = true,
-                    Data = jsonElement,
-                    ErrorMessage = null
-                };
-
-                return providerResult;
-            }
-            catch (HttpRequestException)
-            {
-                var providerResult = new ProviderResult
-                {
-                    ProviderName = Name,
-                    Category = "Country",
-                    IsSuccess = false,
-                    Data = null,
-                    ErrorMessage = "Unable to retrieve country data."
-                };
-
-                return providerResult;
-            }
+            return providerResult;
+            
         }
 
+        public string GetCacheKey(TravelRequest request)
+        {
+            return FormattableString.Invariant($"Country:{request.CountryCode}");
+        }
     }
 }

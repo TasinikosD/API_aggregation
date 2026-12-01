@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\User\\Documents\\GitHub\\API_aggregation\\API_aggregation.csproj": {}
+    "C:\\GitHub\\API_aggregation\\API_aggregation.csproj": {}
   },
   "projects": {
-    "C:\\Users\\User\\Documents\\GitHub\\API_aggregation\\API_aggregation.csproj": {
+    "C:\\GitHub\\API_aggregation\\API_aggregation.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\User\\Documents\\GitHub\\API_aggregation\\API_aggregation.csproj",
+        "projectUniqueName": "C:\\GitHub\\API_aggregation\\API_aggregation.csproj",
         "projectName": "API_aggregation",
-        "projectPath": "C:\\Users\\User\\Documents\\GitHub\\API_aggregation\\API_aggregation.csproj",
-        "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\User\\Documents\\GitHub\\API_aggregation\\obj\\",
+        "projectPath": "C:\\GitHub\\API_aggregation\\API_aggregation.csproj",
+        "packagesPath": "C:\\Users\\ΤΑΣΗΝΙΚΟΣ\\.nuget\\packages\\",
+        "outputPath": "C:\\GitHub\\API_aggregation\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\User\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\ΤΑΣΗΝΙΚΟΣ\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -52,6 +52,20 @@
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
+          "dependencies": {
+            "Microsoft.Extensions.Http.Resilience": {
+              "target": "Package",
+              "version": "[11.0.1, )"
+            },
+            "Microsoft.IdentityModel.Tokens": {
+              "target": "Package",
+              "version": "[8.23.0, )"
+            },
+            "System.IdentityModel.Tokens.Jwt": {
+              "target": "Package",
+              "version": "[8.23.0, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",

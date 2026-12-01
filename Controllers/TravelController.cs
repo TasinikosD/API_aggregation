@@ -10,14 +10,14 @@ namespace API_aggregation.Controllers
     {
 
         [HttpGet]
-        public async Task<ActionResult<ProviderResult>> GetTravelData([FromQuery] TravelRequest request, [FromServices] ITravelDataProvider provider, CancellationToken cancellationToken)
+        public async Task<ActionResult<TravelResponse>> GetTravelData([FromQuery] TravelRequest request, [FromServices] ITravelAggregationService aggregationService, CancellationToken cancellationToken)
         {
-            var result = await provider.GetDataAsync(request, cancellationToken);
-            if(result == null)
+            var result = await aggregationService.GetAggregatedDataAsync(request, cancellationToken);
+            if(result.SuccessfulProviders > 0)
             {
-                return NotFound();
+                return Ok(result);
             }
-            return new OkObjectResult(result);
+            return StatusCode(502, result);
         }
     }
 }

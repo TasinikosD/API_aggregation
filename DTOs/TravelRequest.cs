@@ -18,8 +18,14 @@ namespace API_aggregation.DTOs
         public string? CountryCode { get; set; }
 
         [Required]
-        [StringLength(4, MinimumLength = 3)]
+        [StringLength(3, MinimumLength = 3)]
         [RegularExpression(@"^[a-zA-Z]{3}$")]
         public string? BaseCurrency { get; set; }
+
+        public string? Category { get; set; }
+
+        public string? SortBy { get; set; }
+
+        public string? SortDirection { get; set; }
     }
 }

@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("API_aggregation")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+233fa8cf39a80eb7aba1cc4e706072f92ed90224")]
 [assembly: System.Reflection.AssemblyProductAttribute("API_aggregation")]
 [assembly: System.Reflection.AssemblyTitleAttribute("API_aggregation")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
