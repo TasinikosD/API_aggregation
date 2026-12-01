@@ -1,4 +1,4 @@
 <Solution>
-  <Project Path="../API_aggregation.Tests/API_aggregation.Tests.csproj" Id="f8f61179-895c-45d0-b8ab-8357d9ba45f3" />
-  <Project Path="API_aggregation.csproj" />
+  <Project Path="API_aggregation/API_aggregation.csproj" />
+  <Project Path="API_aggregation.Tests/API_aggregation.Tests.csproj" />
 </Solution>
